@@ -1,17 +1,24 @@
-"""Xem lịch sử đơn hàng theo trang trong ứng dụng Shopee."""
-
-
 def total_pages(n_orders, size):
-    # Số trang cần để hiển thị n_orders đơn, mỗi trang size đơn
-    return n_orders // size
+    if n_orders <= 0 or size <= 0:
+        return 0
+    return (n_orders + size - 1) // size
 
 
 def get_page(orders, page, size):
-    # orders xếp từ cũ đến mới. Trả về list các đơn của trang page (tính từ 1), mỗi trang size đơn,
-    # đơn mới nhất đứng trước. Trang không tồn tại thì trả về list rỗng.
-    newest_first = orders[::-1]
-    start = page * size
-    return newest_first[start:start + size]
+    n = len(orders)
+    pages = total_pages(n, size)
+    if page < 1 or size <= 0 or page > pages:
+        return []
+
+    start_idx = n - 1 - (page - 1) * size
+    result = []
+    idx = start_idx
+    count = 0
+    while idx >= 0 and count < size:
+        result.append(orders[idx])
+        idx -= 1
+        count += 1
+    return result
 
 
 if __name__ == "__main__":
